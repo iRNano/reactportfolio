@@ -89,3 +89,11 @@ export const IconSizes = styled.div`
     }
   }
 `;
+
+export const Tagline = styled.p`
+  margin: 0.35rem 0 0;
+  color: ${(props) => props.theme.cream};
+  opacity: 0.85;
+  font-family: ${(props) => props.theme.inconsolata};
+  letter-spacing: 0.04em;
+`;

@@ -13,7 +13,7 @@ import Heading from "../shared/Heading";
 import Button from "../shared/Button";
 import StyledAntDLayout from "../shared/StyledAntDLayout";
 import { getCV } from "../helper";
-import { ContentDiv, HeroContent, ProfilePic, IconSizes } from "./Cover.style";
+import { ContentDiv, HeroContent, ProfilePic, IconSizes, Tagline } from "./Cover.style";
 import MountainBackdrop from "./mountains/MountainBackdrop";
 
 const Cover = () => {
@@ -53,7 +53,9 @@ const Cover = () => {
             <StyledAntDLayout.StyledCol lg={{ span: 10 }} xs={{ span: 24 }}>
               <Heading.H1 style={{ margin: 0 }}>Adrian </Heading.H1>
               <Heading.H1 style={{ margin: 0 }}>Valdepeñas</Heading.H1>
-              <Heading.H4>Frontend Developer</Heading.H4>
+              <Heading.H4 style={{ margin: "0.4rem 0 0", fontSize: "1.3rem" }}>Senior Frontend Developer</Heading.H4>
+              <Tagline>React · TypeScript · Fintech</Tagline>
+              <Tagline>Open to remote roles · UTC+8</Tagline>
               {cv && (
                 <a href={cv.view || cv.download} download target="_blank">
                   <Button size="small" location="landing" margin="y">

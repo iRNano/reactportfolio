@@ -1,81 +1,94 @@
 import styled from "styled-components";
 import Heading from "../shared/Heading";
-import html from "../assets/images/html5.png";
-import css from "../assets/images/css3.png";
-import js from "../assets/images/javascript.png";
-import react from "../assets/images/react.png";
-import bootstrap from "../assets/images/bootstrap.png";
-import node from "../assets/images/nodejs.png";
-import express from "../assets/images/express.png";
-import antd from "../assets/images/antdesign.png";
-import styledicon from "../assets/images/styled.png";
-import git from "../assets/images/git.png";
-import Wrapper from "../layouts/Wrapper";
-import StyledAntDLayout from "../shared/StyledAntDLayout";
 
-const skillsArray = [
-  { name: "HTML", img: html },
-  { name: "CSS", img: css },
-  { name: "JAVASCRIPT", img: js },
-  { name: "BOOTSTRAP", img: bootstrap },
-  // { name: "jQuery", img: jquery },
-  { name: "React", img: react },
-  { name: "Ant Design", img: antd },
-  { name: "Styled Components", img: styledicon },
-  // { name: "Node", img: node },
-  // { name: "Express", img: express },
-  // { name: "MongoDB", img: mongodb },
-  // { name: "PHP", img: php },
-  // { name: "Laravel", img: laravel },
-  // { name: "MySQL", img: mysql },
-  { name: "GIT", img: git },
+// Grouped from the current CV.
+const groups = [
+  {
+    name: "Core",
+    items: ["TypeScript", "JavaScript", "React", "Redux Toolkit", "HTML", "CSS"],
+  },
+  {
+    name: "Styling & UI",
+    items: ["Sass", "Styled Components", "Ant Design", "Bootstrap", "Zeplin"],
+  },
+  {
+    name: "Testing & tooling",
+    items: ["Jest", "React Testing Library", "MSW", "Storybook", "Lerna", "Husky"],
+  },
+  {
+    name: "Platforms",
+    items: ["Sitecore (Headless)", "REST API integration", "Git"],
+  },
+  {
+    name: "Ways of working",
+    items: ["Root-cause analysis", "Code reviews", "Agile delivery", "Distributed teams"],
+  },
 ];
 
-const Skills = () => {
-  const showSkills = skillsArray.map((skill) => (
-    <StyledAntDLayout.StyledCol location="skills" key={skill.name}>
-      <StyledSkill>
-        <img className="skill" src={skill.img}></img>
-        <Heading.H4 location="skills">{skill.name}</Heading.H4>
-      </StyledSkill>
-    </StyledAntDLayout.StyledCol>
-  ));
-  return (
-    <Wrapper>
-      <Heading.H0
-        className="line"
-        location="title"
-        style={{ padding: "1em 0em", "textAlign": "center" }}
-        size="large"
-      >
-        Skills
-      </Heading.H0>
-      <StyledAntDLayout.StyledRow
-        justify="center"
-        gutter={[0, 32]}
-        style={{ "marginBottom": "4em" }}
-      >
-        {showSkills}
-      </StyledAntDLayout.StyledRow>
-    </Wrapper>
-  );
-};
+const Skills = () => (
+  <Section id="skills">
+    <Heading.H0 location="title" style={{ margin: 0, textAlign: "center" }}>
+      Skills
+    </Heading.H0>
+    <Subtitle>What's in the pack</Subtitle>
+    <Grid>
+      {groups.map((g) => (
+        <Group key={g.name}>
+          <h3>{g.name}</h3>
+          <ul>
+            {g.items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </Group>
+      ))}
+    </Grid>
+  </Section>
+);
 
 export default Skills;
 
-const StyledSkill = styled.div`
+const Section = styled.section`
+  background: ${(p) => p.theme.darkblue};
+  padding: 4rem 1.25rem 6rem;
+`;
+
+const Subtitle = styled.p`
+  margin: 0.75rem 0 2.5rem;
   text-align: center;
-  .skill {
-    @media all and (min-width: 1200px) {
-      max-width: 80px;
-    }
+  color: ${(p) => p.theme.mossGreen};
+  font-family: ${(p) => p.theme.inconsolata};
+  letter-spacing: 0.08em;
+`;
 
-    @media all and (max-width: 1199px) {
-      max-width: 60px;
-    }
+const Grid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 2rem 1.5rem;
+  max-width: 1120px;
+  margin: 0 auto;
+`;
 
-    @media all and (max-width: 700px) {
-      max-width: 50px;
-    }
+const Group = styled.div`
+  h3 {
+    margin: 0 0 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px dashed rgba(128, 237, 182, 0.45);
+    color: ${(p) => p.theme.mintgreen};
+    font-family: ${(p) => p.theme.inconsolata};
+    font-size: 1rem;
+    font-weight: normal;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    color: white;
+    font-family: ${(p) => p.theme.inconsolata};
+    padding: 0.2rem 0;
   }
 `;

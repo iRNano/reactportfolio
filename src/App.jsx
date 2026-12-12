@@ -1,6 +1,7 @@
 import Navbar from "./layouts/Navbar";
 import Cover from "./components/Cover";
 import Skills from "./components/Skills";
+import Experience from "./components/Experience";
 import Projects from "./components/Projects";
 import Footer from "./layouts/Footer";
 import { ThemeProvider } from "styled-components";
@@ -14,8 +15,9 @@ const App = () => {
         <Wrapper>
           <Navbar></Navbar>
           <Cover></Cover>
-          <Skills></Skills>
+          <Experience></Experience>
           <Projects></Projects>
+          <Skills></Skills>
           <Footer></Footer>
         </Wrapper>
       </ThemeProvider>
