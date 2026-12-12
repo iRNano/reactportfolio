@@ -12,7 +12,8 @@ const snow = new THREE.Color(cream);
 /**
  * Builds a faceted (low-poly) mountain range on the XZ plane.
  * The near edge (positive z, toward the camera) stays low so the range
- * rises behind the hero text.
+ * rises behind the hero text. Returns heightAt(x, z) so other objects
+ * (the trail, waypoints) can sit on the surface.
  */
 export function buildTerrain({
   width = 220,
@@ -31,13 +32,18 @@ export function buildTerrain({
     return (ridges * 34 + swell * 10) * (0.12 + 0.88 * rise) - 3;
   };
 
+  // Extra ground toward the camera so the bottom of the view never runs
+  // past the edge of the mesh. The mountain shape itself is unchanged.
+  const apron = 40;
+  const span = depth + apron;
   const plane = new THREE.PlaneGeometry(
     width,
-    depth,
+    span,
     segments,
-    Math.round(segments * (depth / width))
+    Math.round(segments * (span / width))
   );
   plane.rotateX(-Math.PI / 2);
+  plane.translate(0, 0, apron / 2);
 
   const pos = plane.attributes.position;
   let minH = Infinity;
@@ -93,5 +99,5 @@ export function buildTerrain({
   geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
   geometry.computeVertexNormals();
 
-  return { geometry, summit };
+  return { geometry, summit, heightAt };
 }
