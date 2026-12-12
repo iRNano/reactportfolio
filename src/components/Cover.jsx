@@ -13,30 +13,30 @@ import Heading from "../shared/Heading";
 import Button from "../shared/Button";
 import StyledAntDLayout from "../shared/StyledAntDLayout";
 import { getCV } from "../helper";
-import { ContentDiv, ProfilePic, IconSizes} from "./Cover.style";
+import { ContentDiv, HeroContent, ProfilePic, IconSizes } from "./Cover.style";
+import MountainBackdrop from "./mountains/MountainBackdrop";
 
 const Cover = () => {
-  const [cv, setCV] = useState(null)
-  const cvLoaded = !!localStorage.getItem('cv_links');
-  console.log('cvLoaded', cvLoaded);
-  useEffect(()=>{
-    if(cvLoaded) setCV(JSON.parse(localStorage.getItem('cv_links')));
-    if(!cvLoaded) {
-      setCV(JSON.parse(fetchCV()));
+  const [cv, setCV] = useState(null);
+
+  useEffect(() => {
+    const cached = localStorage.getItem("cv_links");
+    if (cached) {
+      setCV(JSON.parse(cached));
+      return;
     }
+    getCV()
+      .then((links) => {
+        if (links) setCV({ view: links.viewLink, download: links.downloadLink });
+      })
+      .catch(() => {});
+  }, []);
 
-  },[])
-
-  console.log('cv', cv)
-  console.log('cv', cv?.view)
-
-  const fetchCV = async () => {
-    return await getCV();
-  }
   return (
     <Wrapper>
       <ContentDiv>
-        <StyledAntDLayout.StyledLayout>
+        <MountainBackdrop />
+        <HeroContent>
           <Row justify="center" gutter={24} style={{ margin: 0 }}>
             <StyledAntDLayout.StyledCol
               location="profilepic"
@@ -50,20 +50,13 @@ const Cover = () => {
               <Heading.H1 style={{ margin: 0 }}>Adrian </Heading.H1>
               <Heading.H1 style={{ margin: 0 }}>Valdepeñas</Heading.H1>
               <Heading.H4>Frontend Developer</Heading.H4>
-              {
-                cv && (
-              <a
-                href={!!cv ? cv.view : cv.download}
-                download
-                target="_blank"
-              >
-                <Button size="small" location="landing" margin="y">
-                  Download Resume
-                </Button>
-              </a>
-
-                )
-              }
+              {cv && (
+                <a href={cv.view || cv.download} download target="_blank">
+                  <Button size="small" location="landing" margin="y">
+                    Download Resume
+                  </Button>
+                </a>
+              )}
               <IconSizes>
                 <a href="https://github.com/iRNano" target="_blank">
                   <img className="icons" src={github}></img>
@@ -77,7 +70,7 @@ const Cover = () => {
               </IconSizes>
             </StyledAntDLayout.StyledCol>
           </Row>
-        </StyledAntDLayout.StyledLayout>
+        </HeroContent>
       </ContentDiv>
     </Wrapper>
   );

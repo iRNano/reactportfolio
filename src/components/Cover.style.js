@@ -2,6 +2,8 @@ import styled from "styled-components";
 import profilepic from "../assets/images/profilepic.jpeg";
 
 export const ContentDiv = styled.div`
+  position: relative;
+  overflow: hidden;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -9,6 +11,14 @@ export const ContentDiv = styled.div`
   @media all and (max-width: 767px) {
     text-align: center;
   }
+`;
+
+// Sits above the 3D mountains; text shadow keeps it readable over snow.
+export const HeroContent = styled.div`
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
 `;
 
 export const ProfilePic = styled.img.attrs({
