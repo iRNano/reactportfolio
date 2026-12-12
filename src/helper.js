@@ -17,7 +17,9 @@ export const getCV = async () => {
     const downloadLink = `https://drive.google.com/uc?export=download&id=${fileId}`;
 
     const links = { view: viewLink, download: downloadLink };
-    localStorage.setItem('cv_links', JSON.stringify(links));
+    try {
+      localStorage.setItem('cv_links', JSON.stringify(links));
+    } catch {} // storage blocked: still return the links
     return { viewLink, downloadLink };
   } else {
     return null;

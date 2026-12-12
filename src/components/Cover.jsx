@@ -20,7 +20,11 @@ const Cover = () => {
   const [cv, setCV] = useState(null);
 
   useEffect(() => {
-    const cached = localStorage.getItem("cv_links");
+    // localStorage can throw (blocked storage, sandboxed frames).
+    let cached = null;
+    try {
+      cached = localStorage.getItem("cv_links");
+    } catch {}
     if (cached) {
       setCV(JSON.parse(cached));
       return;
