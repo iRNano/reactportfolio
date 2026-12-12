@@ -1,27 +1,32 @@
 import styled from "styled-components";
 import Heading from "../shared/Heading";
 
-// Grouped from the current CV.
+// Grouped as on the current CV.
 const groups = [
   {
-    name: "Core",
+    name: "Frontend",
     items: ["TypeScript", "JavaScript", "React", "Redux Toolkit", "HTML", "CSS"],
   },
   {
-    name: "Styling & UI",
-    items: ["Sass", "Styled Components", "Ant Design", "Bootstrap", "Zeplin"],
+    name: "Styling",
+    items: ["Sass", "Styled Components"],
   },
   {
-    name: "Testing & tooling",
-    items: ["Jest", "React Testing Library", "MSW", "Storybook", "Lerna", "Husky"],
+    name: "Testing",
+    items: ["Jest", "React Testing Library", "MSW", "Storybook"],
   },
   {
-    name: "Platforms",
-    items: ["Sitecore (Headless)", "REST API integration", "Git"],
+    name: "AI-assisted development",
+    items: [
+      "GitHub Copilot Chat (Claude, GPT, Codex)",
+      "Claude",
+      "Custom agents",
+      "Spec-driven development",
+    ],
   },
   {
-    name: "Ways of working",
-    items: ["Root-cause analysis", "Code reviews", "Agile delivery", "Distributed teams"],
+    name: "Platforms & backend",
+    items: ["Sitecore (Headless)", "REST APIs", "Java / Spring Boot"],
   },
 ];
 

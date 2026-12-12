@@ -1,7 +1,6 @@
 // Career landmarks along the trail, from the bottom of the mountain up.
-// Wording comes from the CV. To show a measurable result on a card, add an
-// `impact` line, e.g. impact: "Cut page load from 4.1s to 1.8s".
-// Cards without `impact` simply don't show that line.
+// Wording follows the CV. `impact` (optional) is shown highlighted on the
+// card: keep it to one measurable result.
 
 export const experience = [
   {
@@ -11,10 +10,22 @@ export const experience = [
     company: "Finastra",
     period: "Feb 2016 – Oct 2018",
     points: [
-      "Debugged legacy e-banking systems on IBM iSeries / AS400.",
-      "Delivered structured root-cause analysis to development teams.",
+      "Gave development teams reproducible, structured root-cause analyses of defects in legacy e-banking systems (IBM iSeries / AS400).",
+      "Fixes started from a confirmed cause instead of a guess.",
     ],
     tags: ["Root-cause analysis", "Debugging", "E-banking"],
+  },
+  {
+    landmark: "Switchback",
+    rail: "TELUS",
+    role: "Application Support",
+    company: "TELUS International Philippines",
+    period: "Jul 2019 – Jan 2020",
+    points: [
+      "Kept critical applications running as Tier 2 support.",
+      "Ran root-cause analysis on major incidents and coordinated them through to resolution and closure.",
+    ],
+    tags: ["Tier 2 support", "Incident management", "Root-cause analysis"],
   },
   {
     landmark: "Base camp",
@@ -35,11 +46,10 @@ export const experience = [
     company: "Sqreem Technologies",
     period: "Sep 2020 – Mar 2022",
     points: [
-      "Migrated legacy apps to modern React frontends.",
-      "Built components with React, Redux, Ant Design and Sass.",
-      "Maintained internal vanilla JS tools; improved analytics and SEO.",
+      "Modernized legacy applications by migrating them to React frontends built with React, Redux, Ant Design and Sass.",
+      "Improved analytics coverage and SEO across the company's applications.",
     ],
-    tags: ["React", "Redux", "Ant Design", "Sass"],
+    tags: ["React", "Redux", "Sass"],
   },
   {
     landmark: "High camp",
@@ -47,12 +57,13 @@ export const experience = [
     role: "Applications Development Analyst",
     company: "Accenture",
     period: "Apr 2022 – Nov 2023",
+    impact: "10+ shopping-centre sites on one themeable component set",
     points: [
-      "Built reusable React components for Sitecore CMS, landing pages and marketing platforms.",
+      "Built themeable React components for Sitecore CMS for an Australian real estate client, each site with its own brand theme.",
       "Implemented SEO, analytics tracking and responsive UI.",
-      "Turned UI/UX designs into production-ready React in an agile team.",
+      "Turned UI/UX designs into production-ready React within agile sprints.",
     ],
-    tags: ["React", "Sitecore Headless", "SEO", "Analytics"],
+    tags: ["React", "Sitecore Headless", "Theming", "SEO"],
   },
   {
     landmark: "Summit push",
@@ -60,11 +71,12 @@ export const experience = [
     role: "Applications Development Senior Analyst",
     company: "Accenture",
     period: "Dec 2023 – Present",
+    impact: "20+ story-point epics: from a two-week sprint to one day",
     points: [
-      "Builds React apps for high-security financial services: asset management and credit risk tools.",
-      "Reusable components in React, TypeScript, Redux Toolkit and Storybook, to enterprise UI standards.",
-      "Improves performance and maintainability through refactoring and code reviews.",
+      "Designed an end-to-end agentic workflow: custom agents in GitHub Copilot Chat take each epic from POC analysis to a merge request, while the team keeps code review and business decisions.",
+      "Introduced living specs (FEATURE.md per React feature, MODULE.md per Spring Boot module) to keep AI output accurate and free of drift.",
+      "Ships React and TypeScript features for high-security financial services: asset management and credit risk tools.",
     ],
-    tags: ["TypeScript", "Redux Toolkit", "Storybook", "Jest"],
+    tags: ["TypeScript", "Agentic workflows", "Storybook", "Jest"],
   },
 ];

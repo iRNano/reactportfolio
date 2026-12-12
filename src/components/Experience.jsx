@@ -156,9 +156,10 @@ const Experience = () => {
               Your remote team.
             </Heading.H3>
             <Desc>
-              Senior frontend developer for React and TypeScript products, with
-              years in fintech and enterprise. Based in the Philippines (UTC+8)
-              and used to working with distributed teams.
+              Senior frontend developer for React and TypeScript products, mostly
+              in fintech, with an AI-augmented workflow that takes epics from
+              analysis to merge request. Based in the Philippines (UTC+8) and used
+              to working with distributed teams.
             </Desc>
             <Email>valdepenas.adrian@gmail.com</Email>
             <Actions>
